@@ -1,0 +1,12 @@
+- [x] `launch/empty_world.launch.py`
+- [x] `launch/state_publisher.launch.py`
+- [x] `launch/spawn_moria.launch.py`
+- [x] `params/moria_bridge.yaml`
+- [x] `models/moria/meshes/`
+- [x] `models/moria/model.config`
+- [x] `models/moria/model.sdf`
+- [x] `models/moria/model.urdf`
+- [x] `worlds/empty_world.world`
+- [x] `CMakeLists.txt`
+- [x] `package.xml`
+- [ ] `README.md`

@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
     <name>moria_gazebo</name>
-    <version>3.1.0</version>
+    <version>2.2.0</version>
     <description>
         Gazebo simulation package for moria
     </description>
@@ -21,7 +21,14 @@
     <depend>tf2</depend>
     <depend>moria_description</depend>
     <depend>twist_mux</depend>
+    <depend>ros_gz_bridge</depend>
+    <depend>ros_gz_image</depend>
+    <depend>ros_gz_sim</depend>
+    <depend>gz_sim_vendor</depend>
+    <depend>gz_plugin_vendor</depend>
+    <depend>gz_math_vendor</depend>
     <export>
         <build_type>ament_cmake</build_type>
+        <gazebo_ros gazebo_model_path="${prefix}/models"/>
     </export>
 </package>

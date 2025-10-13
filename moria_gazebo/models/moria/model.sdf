@@ -1,2531 +1,2439 @@
-<?xml version="1.0"?>
-<sdf version='1.7'>
-  <model name='moria'>
-    <link name="base_footprint"/>
+<?xml version="1.0" ?>
+<sdf version="1.8">
+    <model name="moria">
+        <link name="base_footprint"/>
 
-    <link name="base_link">
-      <inertial>
-        <pose>0 0 0 0 0 0</pose>
-        <mass>4.44</mass>
-        <inertia>
-          <ixx>0.02125</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>0.04177</iyy>
-          <iyz>0</iyz>
-          <izz>0.04948</izz>
-        </inertia>
-      </inertial>
+        <!-- BASE -->
+        <link name="base_link">
+            <pose relative_to='base_footprint'>0 0 0 0 0 0</pose>
+            <visual name="base_link_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/base_link.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1.0</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1.0</diffuse>
+                </material>
+            </visual>
+            <collision name="base_link_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/base_link.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <inertia>
+                    <ixx>0.04490</ixx>
+                    <iyy>0.06578</iyy>
+                    <izz>0.09095</izz>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyz>0.0</iyz>
+                </inertia>
+                <mass>15.1</mass>
+            </inertial>
+        </link>
+        <joint name="base_joint" type="fixed">
+            <parent>base_footprint</parent>
+            <child>base_link</child>
+            <pose relative_to='base_footprint'>0 0 0 0 0 0</pose>
+        </joint>
+    
+        <!-- FRONT WHEEL --> 
+        <link name="front_base">
+            <pose relative_to='base_link'>0.3025 0 -0.011 0 0 0</pose>
+            <visual name="front_base_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/front_base.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>1.0 1.0 1.0 1.0</ambient>
+                    <diffuse>1.0 1.0 1.0 1.0</diffuse>
+                </material>
+            </visual>
+            <collision name="front_base_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/front_base.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <inertia>
+                    <ixx>1.48e-07</ixx>
+                    <iyy>1.48e-07</iyy>
+                    <izz>2.95e-07</izz>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyz>0.0</iyz>
+                </inertia>
+                <mass>0.03</mass>
+            </inertial>
+        </link>
+        <joint name="front_base_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>front_base</child>
+            <pose relative_to='base_link'>0.3025 0 -0.011 0 0 0</pose>
+        </joint>
 
-      <collision name="base_collision">
-        <pose>0 0 0 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://moria/base_link.dae</uri>
-          </mesh>
-        </geometry>
-      </collision>
+        <link name="front_radial">
+            <pose relative_to='front_base'>0 0 0 0 0 0</pose>
+            <visual name="front_radial_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/front_rad.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1.0</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1.0</diffuse>
+                </material>
+            </visual>
+            <collision name="front_radial_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/front_rad.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <inertia>
+                    <ixx>1.95e-06</ixx>
+                    <iyy>2.27e-06</iyy>
+                    <izz>2.70e-06</izz>
+                    <ixy>-1.75e-11</ixy>
+                    <ixz>4.62e-07</ixz>
+                    <iyz>0.0</iyz>
+                </inertia>
+                <mass>0.05</mass>
+            </inertial>
+        </link>
+        <joint name="front_radial_joint" type="revolute">
+            <parent>front_base</parent>
+            <child>front_radial</child>
+            <pose relative_to='front_base'>0 0 0 0 0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
 
-      <visual name="base_visual">
-        <pose>0 0 0 0 0 0</pose>
-        <geometry>
-          <mesh>
-            <uri>model://moria/base_link.dae</uri>
-            <scale>1 1 1</scale>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
+        <link name="front_wheel">
+            <pose relative_to='front_radial'>0.0223 0 -0.0335 1.5708 0 0</pose>
+            <visual name="front_wheel_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/front_wheel.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="front_wheel_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/front_wheel.STL</uri>
+                    </mesh>
+                </geometry>
+                <surface>
+                    <!-- This friction pamareter don't contain reliable data!! -->
+                    <contact>
+                        <ode>
+                            <soft_cfm>0</soft_cfm>
+                            <soft_erp>0.2</soft_erp>
+                            <kp>1e+5</kp>
+                            <kd>1</kd>
+                            <max_vel>0.01</max_vel>
+                            <min_depth>0.001</min_depth>
+                        </ode>
+                    </contact>
+                </surface>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.06</mass>
+                <inertia>
+                    <ixx>1.08E-06</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1.08E-06</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>1.73E-06</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="front_wheel_joint" type="revolute">
+            <parent>front_radial</parent>
+            <child>front_wheel</child>
+            <pose relative_to='front_radial'>0.0223 0 -0.0335 1.5708 0 0</pose>
+            <axis>
+                <xyz>0 0 -1</xyz>
+            </axis>
+        </joint>
+<!-- RIGHT WHEEL-->
+        <link name="right_motor">
+            <pose relative_to='base_link'>0.0 -0.1145 -0.03 0 0 0</pose>
+            <visual name="right_motor_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_motor.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_motor_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_motor.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.11</mass>
+                <inertia>
+                    <ixx>2.72E-05</ixx>
+                    <ixy>-1.08E-06</ixy>
+                    <ixz>2.27E-08</ixz>
+                    <iyy>5.03E-05</iyy>
+                    <iyz>3.21E-08</iyz>
+                    <izz>5.52E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_motor_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>right_motor</child>
+            <pose relative_to='base_link'>0.0 -0.1145 -0.03 0 0 0</pose>
+        </joint>
+    
+        <link name="right_wheel">
+            <pose relative_to='right_motor'>0 -0.0795 0 1.5708 0 0</pose>
+            <visual name="right_wheel_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_wheel.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_wheel_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_wheel.STL</uri>
+                    </mesh>
+                </geometry>
+                <surface>
+                    <!-- This friction pamareter don't contain reliable data!! -->
+                    <friction>
+                        <ode>
+                            <mu>100000.0</mu>
+                            <mu2>100000.0</mu2>
+                            <fdir1>0 0 0</fdir1>
+                            <slip1>0.0</slip1>
+                            <slip2>0.0</slip2>
+                        </ode>
+                    </friction>
+                    <contact>
+                        <ode>
+                            <soft_cfm>0</soft_cfm>
+                            <soft_erp>0.2</soft_erp>
+                            <kp>1e+5</kp>
+                            <kd>1</kd>
+                            <max_vel>0.01</max_vel>
+                            <min_depth>0.001</min_depth>
+                        </ode>
+                    </contact>
+                </surface>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.09111</mass>
+                <inertia>
+                    <ixx>9.34E-05</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>9.34E-05</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>0.00015</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_wheel_joint" type="revolute">
+            <parent>right_motor</parent>
+            <child>right_wheel</child>
+            <pose relative_to='right_motor'>0 -0.0795 0 1.5708 0 0</pose>
+            <axis>
+                <xyz>0 0 -1</xyz>
+                <limit>
+                    <effort>5</effort>
+                </limit>
+            </axis>
+        </joint>
+<!-- LEFT WHEEL-->
+        <link name="left_motor">
+            <pose relative_to='base_link'>0 0.1145 -0.0300 0 0 -3.1416</pose>
+            <visual name="left_motor_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_motor.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_motor_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_motor.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.11</mass>
+                <inertia>
+                    <ixx>2.72E-05</ixx>
+                    <ixy>1.08E-06</ixy>
+                    <ixz>-1.98E-08</ixz>
+                    <iyy>5.02E-05</iyy>
+                    <iyz>3.70E-08</iyz>
+                    <izz>5.52E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_motor_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>left_motor</child>
+            <pose relative_to='base_link'>0 0.1145 -0.0300 0 0 -3.1416</pose>
+        </joint>
 
-    <joint name="base_joint" type="fixed">
-      <parent>base_footprint</parent>
-      <child>base_link</child>
-      <pose>0.0 0.0 0.010 0 0 0</pose>
-    </joint>
+        <link name="left_wheel">
+            <pose relative_to='left_motor'>0 -0.0795 0 1.5708 0 0</pose>
+            <visual name="left_wheel_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_wheel.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_wheel_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_wheel.STL</uri>
+                    </mesh>
+                </geometry>
+                <surface>
+                    <!-- This friction pamareter don't contain reliable data!! -->
+                    <friction>
+                        <ode>
+                            <mu>100000.0</mu>
+                            <mu2>100000.0</mu2>
+                            <fdir1>0 0 0</fdir1>
+                            <slip1>0.0</slip1>
+                            <slip2>0.0</slip2>
+                        </ode>
+                    </friction>
+                    <contact>
+                        <ode>
+                            <soft_cfm>0</soft_cfm>
+                            <soft_erp>0.2</soft_erp>
+                            <kp>1e+5</kp>
+                            <kd>1</kd>
+                            <max_vel>0.01</max_vel>
+                            <min_depth>0.001</min_depth>
+                        </ode>
+                    </contact>
+                </surface>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.09111</mass>
+                <inertia>
+                    <ixx>9.34E-05</ixx>
+                    <ixy>1.34E-20</ixy>
+                    <ixz>5.83E-17</ixz>
+                    <iyy>9.34E-05</iyy>
+                    <iyz>-2.18E-21</iyz>
+                    <izz>0.00014</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_wheel_joint" type="revolute">
+            <parent>left_motor</parent>
+            <child>left_wheel</child>
+            <pose relative_to='left_motor'>0 -0.0795 0 1.5708 0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                    <effort>5</effort>
+                </limit>
+            </axis>
+        </joint>
+<!-- LEG -->
+        <link name="leg">
+            <pose relative_to='base_link'>0.1 0 0.195 0 0 0</pose>
+            <visual name="leg_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/leg.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="leg_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/leg.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>5.1</mass>
+                <inertia>
+                    <ixx>0.05454</ixx>
+                    <ixy>-1.01E-06</ixy>
+                    <ixz>-4.36E-06</ixz>
+                    <iyy>0.04937</iyy>
+                    <iyz>1.05E-06</iyz>
+                    <izz>0.00671</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="leg_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>leg</child>
+            <pose relative_to='base_link'>0.1 0 0.195 0 0 0</pose>
+        </joint>
+<!-- BODY -->
+        <link name="body">
+            <pose relative_to='leg'>0 0 0.482 0 0 0</pose>
+            <visual name="body_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/body.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="body_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/body.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>1.1</mass>
+                <inertia>
+                    <ixx>0.05158</ixx>
+                    <ixy>8.05E-06</ixy>
+                    <ixz>-0.00031</ixz>
+                    <iyy>0.03763</iyy>
+                    <iyz>-3.04E-05</iyz>
+                    <izz>0.02480</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="body_link" type="fixed">
+            <parent>leg</parent>
+            <child>body</child>
+            <pose relative_to='leg'>0 0 0.482 0 0 0</pose>
+        </joint>
+<!-- HEAD -->
+        <link name="neck">
+            <pose relative_to='body'>0.0091941 0 0.5456 0 0 0</pose>
+            <visual name="neck_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/neck.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="neck_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/neck.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.046</mass>
+                <inertia>
+                    <ixx>1.24E-05</ixx>
+                    <ixy>-5.24E-12</ixy>
+                    <ixz>2.28E-09</ixz>
+                    <iyy>1.04E-05</iyy>
+                    <iyz>-1.81E-07</iyz>
+                    <izz>7.77E-06</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="neck_joint" type="fixed">
+            <parent>body</parent>
+            <child>neck</child>
+            <pose relative_to='body'>0.0091941 0 0.5456 0 0 0</pose>
+        </joint>
 
-    <link name='base_footprint'>
-      <inertial>
-        <pose>0.061181 6.3e-05 0.235061 0 -0 0</pose>
-        <mass>11.2752</mass>
-        <inertia>
-          <ixx>0.993362</ixx>
-          <ixy>-2.28933e-05</ixy>
-          <ixz>-0.0896732</ixz>
-          <iyy>1.04519</iyy>
-          <iyz>-6.87795e-06</iyz>
-          <izz>0.153952</izz>
-        </inertia>
-      </inertial>
-      <collision name='base_footprint_fixed_joint_lump__base_link_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/base_link.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__front_base_collision_1'>
-        <pose>0.23 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/front_base.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__left_motor_collision_2'>
-        <pose>0 0.096 -0.02 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_motor.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__leg_collision_3'>
-        <pose>0.076 0 0.185 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/leg.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__body_collision_4'>
-        <pose>0.076 0 0.65 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/body.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__camera_collision_5'>
-        <pose>0.1599 0.0004 1.157 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/camera.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__lidar_collision_6'>
-        <pose>0.2095 0.0005 0.2006 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/lidar.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <collision name='base_footprint_fixed_joint_lump__right_motor_collision_7'>
-        <pose>0 -0.096 -0.02 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_motor.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='base_footprint_fixed_joint_lump__base_link_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/base_link.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__front_base_visual_1'>
-        <pose>0.23 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/front_base.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__left_motor_visual_2'>
-        <pose>0 0.096 -0.02 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_motor.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__leg_visual_3'>
-        <pose>0.076 0 0.185 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/leg.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__body_visual_4'>
-        <pose>0.076 0 0.65 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/body.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__camera_visual_5'>
-        <pose>0.1599 0.0004 1.157 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/camera.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__lidar_visual_6'>
-        <pose>0.2095 0.0005 0.2006 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/lidar.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-      <visual name='base_footprint_fixed_joint_lump__right_motor_visual_7'>
-        <pose>0 -0.096 -0.02 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_motor.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='front_radial_joint' type='revolute'>
-      <pose relative_to='base_footprint'>0.23 0 0 0 0 -1.5708</pose>
-      <parent>base_footprint</parent>
-      <child>front_radial</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='front_radial'>
-      <pose relative_to='front_radial_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.01</mass>
-        <inertia>
-          <ixx>2.54e-06</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>2.17e-06</iyy>
-          <iyz>0</iyz>
-          <izz>3.02e-06</izz>
-        </inertia>
-      </inertial>
-      <collision name='front_radial_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/front_rad.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='front_radial_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/front_rad.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='front_wheel_joint' type='revolute'>
-      <pose relative_to='front_radial'>0 -0.022 -0.035 1.5708 -0 1.5708</pose>
-      <parent>front_radial</parent>
-      <child>front_wheel</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='front_wheel'>
-      <pose relative_to='front_wheel_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.006</mass>
-        <inertia>
-          <ixx>4.6e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>4.6e-07</iyy>
-          <iyz>0</iyz>
-          <izz>8.66e-07</izz>
-        </inertia>
-      </inertial>
-      <collision name='front_wheel_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/front_wheel.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='front_wheel_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/front_wheel.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_wheel_joint' type='revolute'>
-      <pose relative_to='base_footprint'>0 0.172 -0.02 1.5708 -0 0</pose>
-      <parent>base_footprint</parent>
-      <child>left_wheel</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_wheel'>
-      <pose relative_to='left_wheel_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.09111</mass>
-        <inertia>
-          <ixx>3e-05</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-05</iyy>
-          <iyz>0</iyz>
-          <izz>4e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_wheel_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_wheel.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_wheel_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_wheel.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_shoulder_rad_joint' type='revolute'>
-      <pose relative_to='base_footprint'>0.076 0.1564 1.155 1.5708 0 3.14159</pose>
-      <parent>base_footprint</parent>
-      <child>left_shoulder_rad</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_shoulder_rad'>
-      <pose relative_to='left_shoulder_rad_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1109</mass>
-        <inertia>
-          <ixx>7e-05</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-05</iyy>
-          <iyz>0</iyz>
-          <izz>4e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_shoulder_rad_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_shoulder_rad.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_shoulder_rad_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_shoulder_rad.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_shoulder_joint' type='revolute'>
-      <pose relative_to='left_shoulder_rad'>0.0255 0.004 0.0575 -0.001593 -1.57079 3.14159</pose>
-      <parent>left_shoulder_rad</parent>
-      <child>left_shoulder</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>2.5</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_shoulder'>
-      <pose relative_to='left_shoulder_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1576</mass>
-        <inertia>
-          <ixx>0.0001</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>7e-05</iyy>
-          <iyz>0</iyz>
-          <izz>0.00011</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_shoulder_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_shoulder.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_shoulder_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_shoulder.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_upper_arm_joint' type='revolute'>
-      <pose relative_to='left_shoulder'>0 0.0875 -0.0255 1.57079 0.001593 3.14159</pose>
-      <parent>left_shoulder</parent>
-      <child>left_upper_arm</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_upper_arm'>
-      <pose relative_to='left_upper_arm_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1608</mass>
-        <inertia>
-          <ixx>0.00021</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>0.00023</iyy>
-          <iyz>0</iyz>
-          <izz>5e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_upper_arm_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_upper_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_upper_arm_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_upper_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_elbow_joint' type='revolute'>
-      <pose relative_to='left_upper_arm'>0.023 0 0.1412 1.5708 -0 1.5708</pose>
-      <parent>left_upper_arm</parent>
-      <child>left_elbow</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.5</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_elbow'>
-      <pose relative_to='left_elbow_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1267</mass>
-        <inertia>
-          <ixx>0.0001</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>5e-05</iyy>
-          <iyz>0</iyz>
-          <izz>8e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_elbow_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_elbow.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_elbow_visual'>
-        <pose>0 0 0.425 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_elbow.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_lower_arm_joint' type='revolute'>
-      <pose relative_to='left_elbow'>0 0.0866 -0.0234 1.57079 0.521593 3.14159</pose>
-      <parent>left_elbow</parent>
-      <child>left_lower_arm</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_lower_arm'>
-      <pose relative_to='left_lower_arm_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.3515</mass>
-        <inertia>
-          <ixx>0.00033</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>0.00033</iyy>
-          <iyz>0</iyz>
-          <izz>0.00013</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_lower_arm_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_lower_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_lower_arm_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_lower_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_00_joint' type='revolute'>
-      <pose relative_to='left_lower_arm'>0.0211 0.0206 0.1878 2.8403 0.2562 -0.0785</pose>
-      <parent>left_lower_arm</parent>
-      <child>left_00</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_00'>
-      <pose relative_to='left_00_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.005</mass>
-        <inertia>
-          <ixx>3e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>2e-07</iyy>
-          <iyz>0</iyz>
-          <izz>2e-07</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_00_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_00.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_00_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_00.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_01_joint' type='revolute'>
-      <pose relative_to='left_00'>0.0187 -0.0123 -0.0039 1.0739 0.0791 -0.3777</pose>
-      <parent>left_00</parent>
-      <child>left_01</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_01'>
-      <pose relative_to='left_01_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>1e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-07</iyy>
-          <iyz>0</iyz>
-          <izz>8e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_01_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_01.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_01_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_01.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_02_joint' type='revolute'>
-      <pose relative_to='left_01'>0.024 -0.0072 0 -0.271 0.099 0.0951</pose>
-      <parent>left_01</parent>
-      <child>left_02</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_02'>
-      <pose relative_to='left_02_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>7e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_02_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_02.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_02_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_02.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_10_joint' type='revolute'>
-      <pose relative_to='left_lower_arm'>0.0192 0.0186 0.2457 -1.5708 -0 -0.7626</pose>
-      <parent>left_lower_arm</parent>
-      <child>left_10</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_10'>
-      <pose relative_to='left_10_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>8e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>6e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_10_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_10.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_10_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_10.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_11_joint' type='revolute'>
-      <pose relative_to='left_10'>0.001 -0.024 0 0 -0 0</pose>
-      <parent>left_10</parent>
-      <child>left_11</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_11'>
-      <pose relative_to='left_11_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>5e-08</iyy>
-          <iyz>0</iyz>
-          <izz>6e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_11_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_11.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_11_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_11.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_12_joint' type='revolute'>
-      <pose relative_to='left_11'>0.0009 -0.021 0 0 -0 0</pose>
-      <parent>left_11</parent>
-      <child>left_12</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_12'>
-      <pose relative_to='left_12_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>4e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-08</iyy>
-          <iyz>0</iyz>
-          <izz>4e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_12_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_12.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_12_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_12.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_20_joint' type='revolute'>
-      <pose relative_to='left_lower_arm'>0.0071 0.006 0.2457 -1.5708 -0 -0.7626</pose>
-      <parent>left_lower_arm</parent>
-      <child>left_20</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_20'>
-      <pose relative_to='left_20_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.003</mass>
-        <inertia>
-          <ixx>1e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-07</iyy>
-          <iyz>0</iyz>
-          <izz>1e-07</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_20_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_20.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_20_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_20.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_21_joint' type='revolute'>
-      <pose relative_to='left_20'>0.0002 -0.0265 0 0 -0 0</pose>
-      <parent>left_20</parent>
-      <child>left_21</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_21'>
-      <pose relative_to='left_21_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>8e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_21_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_21.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_21_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_21.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_22_joint' type='revolute'>
-      <pose relative_to='left_21'>-0.0005 -0.0223 -0.0002 0 -0 0</pose>
-      <parent>left_21</parent>
-      <child>left_22</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_22'>
-      <pose relative_to='left_22_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>8e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_22_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_22.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_22_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_22.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_30_joint' type='revolute'>
-      <pose relative_to='left_lower_arm'>-0.0049 -0.0067 0.2457 -1.5708 -0 -0.7626</pose>
-      <parent>left_lower_arm</parent>
-      <child>left_30</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_30'>
-      <pose relative_to='left_30_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>8e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>7e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_30_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_30.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_30_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_30.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_31_joint' type='revolute'>
-      <pose relative_to='left_30'>0.0008 -0.024 0 0 -0.7626 0</pose>
-      <parent>left_30</parent>
-      <child>left_31</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_31'>
-      <pose relative_to='left_31_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>5e-08</iyy>
-          <iyz>0</iyz>
-          <izz>6e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_31_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_31.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_31_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_31.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_32_joint' type='revolute'>
-      <pose relative_to='left_31'>0.0005 -0.021 -0.0005 0 0.7626 0</pose>
-      <parent>left_31</parent>
-      <child>left_32</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_32'>
-      <pose relative_to='left_32_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>4e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-08</iyy>
-          <iyz>0</iyz>
-          <izz>4e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_32_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_32.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_32_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_32.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_40_joint' type='revolute'>
-      <pose relative_to='left_lower_arm'>-0.017 -0.0193 0.2457 -1.5708 -0 -0.7626</pose>
-      <parent>left_lower_arm</parent>
-      <child>left_40</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_40'>
-      <pose relative_to='left_40_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>4e-08</iyy>
-          <iyz>0</iyz>
-          <izz>4e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_40_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_40.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_40_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_40.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_41_joint' type='revolute'>
-      <pose relative_to='left_40'>0.0039 -0.0228 0 0 -0 0</pose>
-      <parent>left_40</parent>
-      <child>left_41</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_41'>
-      <pose relative_to='left_41_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>3e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-08</iyy>
-          <iyz>0</iyz>
-          <izz>3e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_41_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_41.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_41_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_41.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='left_42_joint' type='revolute'>
-      <pose relative_to='left_41'>0.0046 -0.0178 0 0 -0 0</pose>
-      <parent>left_41</parent>
-      <child>left_42</child>
-      <axis>
-        <xyz>0 0 -1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='left_42'>
-      <pose relative_to='left_42_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>1e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-08</iyy>
-          <iyz>0</iyz>
-          <izz>1e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='left_42_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_42.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='left_42_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/left_42.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='neck_joint' type='revolute'>
-      <pose relative_to='base_footprint'>0.0852 0.0004 1.1971 0 -0 1.5708</pose>
-      <parent>base_footprint</parent>
-      <child>neck</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-0.5</lower>
-          <upper>0.5</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='neck'>
-      <pose relative_to='neck_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.046</mass>
-        <inertia>
-          <ixx>1e-05</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-05</iyy>
-          <iyz>0</iyz>
-          <izz>1e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='neck_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/neck.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='neck_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/neck.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='head_joint' type='revolute'>
-      <pose relative_to='neck'>0.0224 0.004 0.0403 1.5708 -0 1.5708</pose>
-      <parent>neck</parent>
-      <child>head</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-0.2</lower>
-          <upper>0.2</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='head'>
-      <pose relative_to='head_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.7694</mass>
-        <inertia>
-          <ixx>0.0045</ixx>
-          <ixy>5e-05</ixy>
-          <ixz>0</ixz>
-          <iyy>0.0029</iyy>
-          <iyz>0</iyz>
-          <izz>0.0023</izz>
-        </inertia>
-      </inertial>
-      <collision name='head_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/head.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='head_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/head.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_shoulder_rad_joint' type='revolute'>
-      <pose relative_to='base_footprint'>0.076 -0.1556 1.155 -1.5708 0 -3.14159</pose>
-      <parent>base_footprint</parent>
-      <child>right_shoulder_rad</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_shoulder_rad'>
-      <pose relative_to='right_shoulder_rad_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1128</mass>
-        <inertia>
-          <ixx>7e-05</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-05</iyy>
-          <iyz>0</iyz>
-          <izz>4e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_shoulder_rad_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_shoulder_rad.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_shoulder_rad_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_shoulder_rad.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_shoulder_joint' type='revolute'>
-      <pose relative_to='right_shoulder_rad'>0.0258 0 0.0575 3.14159 1.57079 3.14159</pose>
-      <parent>right_shoulder_rad</parent>
-      <child>right_shoulder</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>2.5</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_shoulder'>
-      <pose relative_to='right_shoulder_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1576</mass>
-        <inertia>
-          <ixx>0.0001</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>7e-05</iyy>
-          <iyz>0</iyz>
-          <izz>0.00011</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_shoulder_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_shoulder.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_shoulder_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_shoulder.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_upper_arm_joint' type='revolute'>
-      <pose relative_to='right_shoulder'>0 0.0875 -0.0255 -1.5708 0 0</pose>
-      <parent>right_shoulder</parent>
-      <child>right_upper_arm</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_upper_arm'>
-      <pose relative_to='right_upper_arm_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1608</mass>
-        <inertia>
-          <ixx>0.00021</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>0.00023</iyy>
-          <iyz>0</iyz>
-          <izz>5e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_upper_arm_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_upper_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_upper_arm_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_upper_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_elbow_joint' type='revolute'>
-      <pose relative_to='right_upper_arm'>-0.0226 0 0.1412 1.5708 0 -1.5708</pose>
-      <parent>right_upper_arm</parent>
-      <child>right_elbow</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.5</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_elbow'>
-      <pose relative_to='right_elbow_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.1267</mass>
-        <inertia>
-          <ixx>0.0001</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>5e-05</iyy>
-          <iyz>0</iyz>
-          <izz>8e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_elbow_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_elbow.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_elbow_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_elbow.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_lower_arm_joint' type='revolute'>
-      <pose relative_to='right_elbow'>0 0.0866 -0.0222 1.57079 1.57079 -3.14159</pose>
-      <parent>right_elbow</parent>
-      <child>right_lower_arm</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_lower_arm'>
-      <pose relative_to='right_lower_arm_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.3515</mass>
-        <inertia>
-          <ixx>0.00033</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>0.00033</iyy>
-          <iyz>0</iyz>
-          <izz>0.00013</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_lower_arm_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_lower_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_lower_arm_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_lower_arm.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_00_joint' type='revolute'>
-      <pose relative_to='right_lower_arm'>0.0063 0.0288 0.1857 2.7488 -0.0103 0.0043</pose>
-      <parent>right_lower_arm</parent>
-      <child>right_00</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_00'>
-      <pose relative_to='right_00_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.005</mass>
-        <inertia>
-          <ixx>3e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>2e-07</iyy>
-          <iyz>0</iyz>
-          <izz>2e-07</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_00_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_00.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_00_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_00.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_01_joint' type='revolute'>
-      <pose relative_to='right_00'>-0.0005 -0.0254 -0.0026 0.5632 0.9741 0.4849</pose>
-      <parent>right_00</parent>
-      <child>right_01</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_01'>
-      <pose relative_to='right_01_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>1e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-07</iyy>
-          <iyz>0</iyz>
-          <izz>8e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_01_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_01.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_01_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_01.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_02_joint' type='revolute'>
-      <pose relative_to='right_01'>0.0048 -0.0246 0 0 -0 0.176</pose>
-      <parent>right_01</parent>
-      <child>right_02</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_02'>
-      <pose relative_to='right_02_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>7e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_02_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_02.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_02_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_02.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_10_joint' type='revolute'>
-      <pose relative_to='right_lower_arm'>0.0063 0.0269 0.2457 -1.5708 -0 0.029</pose>
-      <parent>right_lower_arm</parent>
-      <child>right_10</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_10'>
-      <pose relative_to='right_10_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>8e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>6e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_10_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_10.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_10_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_10.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_11_joint' type='revolute'>
-      <pose relative_to='right_10'>0 -0.024 0 0 -0 0</pose>
-      <parent>right_10</parent>
-      <child>right_11</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_11'>
-      <pose relative_to='right_11_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>5e-08</iyy>
-          <iyz>0</iyz>
-          <izz>6e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_11_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_11.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_11_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_11.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_12_joint' type='revolute'>
-      <pose relative_to='right_11'>0 -0.021 0 0 -0 0</pose>
-      <parent>right_11</parent>
-      <child>right_12</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_12'>
-      <pose relative_to='right_12_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>4e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-08</iyy>
-          <iyz>0</iyz>
-          <izz>4e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_12_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_12.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_12_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_12.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_20_joint' type='revolute'>
-      <pose relative_to='right_lower_arm'>0.0067 0.0095 0.2457 -1.5708 -0 0.029</pose>
-      <parent>right_lower_arm</parent>
-      <child>right_20</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_20'>
-      <pose relative_to='right_20_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.003</mass>
-        <inertia>
-          <ixx>1e-07</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-07</iyy>
-          <iyz>0</iyz>
-          <izz>1e-07</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_20_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_20.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_20_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_20.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_21_joint' type='revolute'>
-      <pose relative_to='right_20'>0 -0.027 0 0 -0 0</pose>
-      <parent>right_20</parent>
-      <child>right_21</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_21'>
-      <pose relative_to='right_21_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>8e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_21_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_21.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_21_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_21.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_22_joint' type='revolute'>
-      <pose relative_to='right_21'>0.0007 -0.023 0.0002 0 -0 0</pose>
-      <parent>right_21</parent>
-      <child>right_22</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_22'>
-      <pose relative_to='right_22_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>8e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_22_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_22.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_22_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_22.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_30_joint' type='revolute'>
-      <pose relative_to='right_lower_arm'>0.0073 -0.008 0.2457 -1.5708 -0 0.029</pose>
-      <parent>right_lower_arm</parent>
-      <child>right_30</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_30'>
-      <pose relative_to='right_30_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>8e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>6e-08</iyy>
-          <iyz>0</iyz>
-          <izz>7e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_30_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_30.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_30_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_30.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_31_joint' type='revolute'>
-      <pose relative_to='right_30'>0.0008 -0.024 0 0 -0 0</pose>
-      <parent>right_30</parent>
-      <child>right_31</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_31'>
-      <pose relative_to='right_31_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>5e-08</iyy>
-          <iyz>0</iyz>
-          <izz>6e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_31_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_31.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_31_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_31.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_32_joint' type='revolute'>
-      <pose relative_to='right_31'>0.0044 -0.0204 0.0048 0 -0 0</pose>
-      <parent>right_31</parent>
-      <child>right_32</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_32'>
-      <pose relative_to='right_32_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>4e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-08</iyy>
-          <iyz>0</iyz>
-          <izz>4e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_32_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_32.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_32_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_32.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_40_joint' type='revolute'>
-      <pose relative_to='right_lower_arm'>0.0078 -0.0255 0.2457 -1.5708 -0 0.029</pose>
-      <parent>right_lower_arm</parent>
-      <child>right_40</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_40'>
-      <pose relative_to='right_40_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>6e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>4e-08</iyy>
-          <iyz>0</iyz>
-          <izz>4e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_40_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_40.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_40_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_40.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_41_joint' type='revolute'>
-      <pose relative_to='right_40'>0.003 -0.0229 0 0 -0 0</pose>
-      <parent>right_40</parent>
-      <child>right_41</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_41'>
-      <pose relative_to='right_41_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>3e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-08</iyy>
-          <iyz>0</iyz>
-          <izz>3e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_41_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_41.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_41_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_41.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_42_joint' type='revolute'>
-      <pose relative_to='right_41'>0.0008 -0.0183 0 0 -0 0</pose>
-      <parent>right_41</parent>
-      <child>right_42</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>0</lower>
-          <upper>1.57</upper>
-          <effort>0</effort>
-          <velocity>0</velocity>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_42'>
-      <pose relative_to='right_42_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.002</mass>
-        <inertia>
-          <ixx>1e-08</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>1e-08</iyy>
-          <iyz>0</iyz>
-          <izz>1e-08</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_42_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_42.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_42_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_42.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-    <joint name='right_wheel_joint' type='revolute'>
-      <pose relative_to='base_footprint'>0 -0.172 -0.02 -1.5708 0 0</pose>
-      <parent>base_footprint</parent>
-      <child>right_wheel</child>
-      <axis>
-        <xyz>0 0 1</xyz>
-        <limit>
-          <lower>-1e+16</lower>
-          <upper>1e+16</upper>
-        </limit>
-        <dynamics>
-          <spring_reference>0</spring_reference>
-          <spring_stiffness>0</spring_stiffness>
-        </dynamics>
-      </axis>
-    </joint>
-    <link name='right_wheel'>
-      <pose relative_to='right_wheel_joint'>0 0 0 0 -0 0</pose>
-      <inertial>
-        <pose>0 0 0 0 -0 0</pose>
-        <mass>0.09111</mass>
-        <inertia>
-          <ixx>3e-05</ixx>
-          <ixy>0</ixy>
-          <ixz>0</ixz>
-          <iyy>3e-05</iyy>
-          <iyz>0</iyz>
-          <izz>4e-05</izz>
-        </inertia>
-      </inertial>
-      <collision name='right_wheel_collision'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_wheel.STL</uri>
-          </mesh>
-        </geometry>
-      </collision>
-      <visual name='right_wheel_visual'>
-        <pose>0 0 0 0 -0 0</pose>
-        <geometry>
-          <mesh>
-            <scale>1 1 1</scale>
-            <uri>model://moria/right_wheel.STL</uri>
-          </mesh>
-        </geometry>
-      </visual>
-    </link>
-  </model>
+        <link name="head">
+            <pose relative_to='neck'>-0.004 0.0004 0.0418 1.5708 0 0</pose>
+            <visual name="head_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/head.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="head_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/head.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.5</mass>
+                <inertia>
+                    <ixx>0.00448</ixx>
+                    <ixy>-5.13E-05</ixy>
+                    <ixz>4.01E-07</ixz>
+                    <iyy>0.00293</iyy>
+                    <iyz>1.42E-06</iyz>
+                    <izz>0.00227</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="head_joint" type="fixed">
+            <parent>neck</parent>
+            <child>head</child>
+            <pose relative_to='neck'>-0.004 0.0004 0.0418 1.5708 0 0</pose>
+        </joint>
+<!-- RIGHT ARM -->
+        <link name="right_shoulder_rad">
+            <pose relative_to='body'>0 -0.1585 0.503 1.5708 0 0</pose>
+            <visual name="right_shoulder_rad_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_shoulder_rad.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_shoulder_rad_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_shoulder_rad.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.224</mass>
+                <inertia>
+                    <ixx>7.14E-05</ixx>
+                    <ixy>-2.01E-09</ixy>
+                    <ixz>9.48E-07</ixz>
+                    <iyy>6.21E-05</iyy>
+                    <iyz>7.42E-07</iyz>
+                    <izz>3.74E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_shoulder_rad_joint" type="fixed">
+            <parent>body</parent>
+            <child>right_shoulder_rad</child>
+            <pose relative_to='body'>0 -0.1585 0.503 1.5708 0 0</pose>
+        </joint>
+
+        <link name="right_shoulder">
+            <pose relative_to='right_shoulder_rad'>0.0252 0 0.059 1.5708 0 1.5708</pose>
+            <visual name="right_shoulder_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_shoulder.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_shoulder_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_shoulder.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.223</mass>
+                <inertia>
+                    <ixx>7.07E-05</ixx>
+                    <ixy>-5.76E-06</ixy>
+                    <ixz>-3.18E-06</ixz>
+                    <iyy>0.00010</iyy>
+                    <iyz>-3.29E-07</iyz>
+                    <izz>0.00011</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_shoulder_joint" type="fixed">
+            <parent>right_shoulder_rad</parent>
+            <child>right_shoulder</child>
+            <pose relative_to='right_shoulder_rad'>0.0252 0 0.059 1.5708 0 1.5708</pose>
+        </joint>
+<!-- RIGHT UPPER ARM -->
+        <link name="right_upper_arm">
+            <pose relative_to='right_shoulder'>-0.0855 0 -0.0255 0 -1.57 3.14</pose>
+            <visual name="right_upper_arm_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_upper_arm.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_upper_arm_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_upper_arm.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.2</mass>
+                <inertia>
+                    <ixx>0.00023</ixx>
+                    <ixy>-4.99E-10</ixy>
+                    <ixz>-5.62E-07</ixz>
+                    <iyy>0.00021</iyy>
+                    <iyz>-1.80E-07</iyz>
+                    <izz>5.01E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_upper_arm_joint" type="fixed">
+            <parent>right_shoulder</parent>
+            <child>right_upper_arm</child>
+            <pose relative_to='right_shoulder'>-0.0855 0 -0.0255 0 -1.57 3.14</pose>
+        </joint>
+<!-- RIGHT ELBOW -->
+        <link name="right_elbow">
+            <pose relative_to='right_upper_arm'>0 0.0228 -0.1432 -1.5708 0 0</pose>
+            <visual name="right_elbow_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_elbow.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_elbow_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_elbow.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.176</mass>
+                <inertia>
+                    <ixx>9.91E-05</ixx>
+                    <ixy>-1.49E-06</ixy>
+                    <ixz>2.12E-06</ixz>
+                    <iyy>5.33E-05</iyy>
+                    <iyz>4.53E-06</iyz>
+                    <izz>8.43E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_elbow_joint" type="fixed">
+            <parent>right_upper_arm</parent>
+            <child>right_elbow</child>
+            <pose relative_to='right_upper_arm'>0 0.0228 -0.1432 -1.5708 0 0</pose>
+        </joint>
+<!-- RIGHT LOWER ARM -->
+        <link name="right_lower_arm">
+            <pose relative_to='right_elbow'>0 0.0846 -0.0232 1.5708 0 0</pose>
+            <visual name="right_lower_arm_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_lower_arm.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_lower_arm_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_lower_arm.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.882</mass>
+                <inertia>
+                    <ixx>0.00032</ixx>
+                    <ixy>7.23E-07</ixy>
+                    <ixz>4.06E-07</ixz>
+                    <iyy>0.00033</iyy>
+                    <iyz>-3.36E-06</iyz>
+                    <izz>0.00012</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_lower_arm_joint" type="fixed">
+            <parent>right_elbow</parent>
+            <child>right_lower_arm</child>
+            <pose relative_to='right_elbow'>0 0.0846 -0.0232 1.5708 0 0</pose>
+        </joint>
+<!-- RIGHT THUMB -->
+        <link name="right_00">
+            <pose relative_to='right_lower_arm'>0.02860 -0.0019 -0.1878 2.7486 0.0097 1.5668</pose>
+            <visual name="right_00_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_00.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_00_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_00.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.005</mass>
+                <inertia>
+                    <ixx>3E-07</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>2E-07</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>2E-07</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_01">
+            <pose relative_to='right_00'>-0.0020 0.0250 0.0034 0.3730 -0.4871 -0.1847</pose>
+            <visual name="right_01_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_01.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_01_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_01.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>1E-07</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1E-07</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>8E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_02">
+            <pose relative_to='right_01'>0.017949 0.01744 0 0 0 0</pose>
+            <visual name="right_02_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_02.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_02_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_02.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>7E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_00_joint" type="fixed">
+            <parent>right_lower_arm</parent>
+            <child>right_00</child>
+            <pose relative_to='right_lower_arm'>0.02860 -0.0019 -0.1878 2.7486 0.0097 1.5668</pose>
+        </joint>
+        <joint name="right_01_joint" type="fixed">
+            <parent>right_00</parent>
+            <child>right_01</child>
+            <pose relative_to='right_00'>-0.0020 0.0250 0.0034 0.3730 -0.4871 -0.1847</pose>
+        </joint>
+        <joint name="right_02_joint" type="fixed">
+            <parent>right_01</parent>
+            <child>right_02</child>
+            <pose relative_to='right_01'>0.017949 0.01744 0 0 0 0</pose>
+        </joint>
+<!-- RIGHT INDEX -->
+        <link name="right_10">
+            <pose relative_to='right_lower_arm'>0.0267 -0.0027 -0.2479 1.5708 0 1.5708</pose>
+            <visual name="right_10_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_10.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_10_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_10.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>8E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>6E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_11">
+            <pose relative_to='right_10'>-0.0003 -0.0239 0 0 0 0</pose>
+            <visual name="right_11_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_11.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_11_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_11.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>5E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>6E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_12">
+            <pose relative_to='right_11'>0.0039 -0.0208 0.0015 0 0 0</pose>
+            <visual name="right_12_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_12.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_12_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_12.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>4E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>3E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>4E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_10_joint" type="fixed">
+            <parent>right_lower_arm</parent>
+            <child>right_10</child>
+            <pose relative_to='right_lower_arm'>0.0267 -0.0027 -0.2479 1.5708 0 1.5708</pose>
+        </joint>
+        <joint name="right_11_joint" type="fixed">
+            <parent>right_10</parent>
+            <child>right_11</child>
+            <pose relative_to='right_10'>-0.0003 -0.0239 0 0 0 0</pose>
+        </joint>
+        <joint name="right_12_joint" type="fixed">
+            <parent>right_11</parent>
+            <child>right_12</child>
+            <pose relative_to='right_11'>0.0039 -0.0208 0.0015 0 0 0</pose>
+        </joint>
+<!-- RIGHT MIDDLE -->
+        <link name="right_20">
+            <pose relative_to='right_lower_arm'>0.0092 -0.0026 -0.2478 1.5708 0 1.5708</pose>
+            <visual name="right_20_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_20.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_20_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_20.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.003</mass>
+                <inertia>
+                    <ixx>1E-07</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1E-07</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>1E-07</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_21">
+            <pose relative_to='right_20'>-0.0002 -0.0265 0 0 0 0</pose>
+            <visual name="right_21_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_21.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_21_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_21.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>8E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_22">
+            <pose relative_to='right_21'>0 -0.023 0.0002 0 0 0</pose>
+            <visual name="right_22_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_22.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_22_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_22.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>8E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_20_joint" type="fixed">
+            <parent>right_lower_arm</parent>
+            <child>right_20</child>
+            <pose relative_to='right_lower_arm'>0.0092 -0.0026 -0.2478 1.5708 0 1.5708</pose>
+        </joint>
+        <joint name="right_21_joint" type="fixed">
+            <parent>right_20</parent>
+            <child>right_21</child>
+            <pose relative_to='right_20'>-0.0002 -0.0265 0 0 0 0</pose>
+        </joint>
+        <joint name="right_22_joint" type="fixed">
+            <parent>right_21</parent>
+            <child>right_22</child>
+            <pose relative_to='right_21'>0 -0.023 0.0002 0 0 0</pose>
+        </joint>
+<!-- RIGHT RING -->
+        <link name="right_30">
+            <pose relative_to='right_lower_arm'>-0.0082 -0.0026 -0.247 1.5708 0 1.5708</pose>
+            <visual name="right_30_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_30.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_30_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_30.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>8E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>7E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_31">
+            <pose relative_to='right_30'>0.0006 -0.0239 0 0 0 0</pose>
+            <visual name="right_31_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_31.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_31_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_31.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>5E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>6E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_32">
+            <pose relative_to='right_31'>0.0005 -0.0210 0 0 0 0</pose>
+            <visual name="right_32_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_32.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_32_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_32.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>4E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>3E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>4E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_30_joint" type="fixed">
+            <parent>right_lower_arm</parent>
+            <child>right_30</child>
+            <pose relative_to='right_lower_arm'>-0.0082 -0.0026 -0.247 1.5708 0 1.5708</pose>
+        </joint>
+        <joint name="right_31_joint" type="fixed">
+            <parent>right_30</parent>
+            <child>right_31</child>
+            <pose relative_to='right_30'>0.0006 -0.0239 0 0 0 0</pose>
+        </joint>
+        <joint name="right_32_joint" type="fixed">
+            <parent>right_31</parent>
+            <child>right_32</child>
+            <pose relative_to='right_31'>0.0005 -0.0210 0 0 0 0</pose>
+        </joint>
+<!-- RIGHT PINKY -->
+        <link name="right_40">
+            <pose relative_to='right_lower_arm'>-0.0257 -0.0027 -0.2480 1.5708 0 1.5708</pose>
+            <visual name="right_40_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_40.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_40_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_40.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>4E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>4E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_41">
+            <pose relative_to='right_40'>0 -0.0231 0 0 0 0</pose>
+            <visual name="right_41_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_41.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_41_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_41.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>3E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>3E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>3E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="right_42">
+            <pose relative_to='right_41'>-0.0014883 -0.018288 0 0 0 0</pose>
+            <visual name="right_42_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_42.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="right_42_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/right_42.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>1E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>1E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="right_40_joint" type="fixed">
+            <parent>right_lower_arm</parent>
+            <child>right_40</child>
+            <pose relative_to='right_lower_arm'>-0.0257 -0.0027 -0.2480 1.5708 0 1.5708</pose>
+        </joint>
+        <joint name="right_41_joint" type="fixed">
+            <parent>right_40</parent>
+            <child>right_41</child>
+            <pose relative_to='right_40'>0 -0.0231 0 0 0 0</pose>
+        </joint>
+        <joint name="right_42_joint" type="fixed">
+            <parent>right_41</parent>
+            <child>right_42</child>
+            <pose relative_to='right_41'>-0.0014883 -0.018288 0 0 0 0</pose>
+        </joint>
+<!-- LEFT ARM -->
+        <link name="left_shoulder_rad">
+            <pose relative_to='body'>0 0.1585 0.503 -1.5708 0 0</pose>
+            <visual name="left_shoulder_rad_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_shoulder_rad.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_shoulder_rad_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_shoulder_rad.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.224</mass>
+                <inertia>
+                    <ixx>7.00E-05</ixx>
+                    <ixy>3.08E-10</ixy>
+                    <ixz>8.62E-07</ixz>
+                    <iyy>6.07E-05</iyy>
+                    <iyz>-7.16E-07</iyz>
+                    <izz>3.73E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_shoulder_rad_joint" type="fixed">
+            <parent>body</parent>
+            <child>left_shoulder_rad</child>
+            <pose relative_to='body'>0 0.1585 0.503 -1.5708 0 0</pose>
+        </joint>
+
+        <link name="left_shoulder">
+            <pose relative_to='left_shoulder_rad'>0.0252 -0.004 0.059 0 -1.5708 3.14</pose>
+            <visual name="left_shoulder_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_shoulder.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_shoulder_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_shoulder.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.223</mass>
+                <inertia>
+                    <ixx>0.00010</ixx>
+                    <ixy>-5.82E-06</ixy>
+                    <ixz>-3.09E-07</ixz>
+                    <iyy>7.10E-05</iyy>
+                    <iyz>-3.22E-06</iyz>
+                    <izz>0.00011</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_shoulder_joint" type="fixed">
+            <parent>left_shoulder_rad</parent>
+            <child>left_shoulder</child>
+            <pose relative_to='left_shoulder_rad'>0.0252 -0.004 0.059 0 -1.5708 3.14</pose>
+        </joint>
+<!-- LEFT UPPER ARM -->
+        <link name="left_upper_arm">
+            <pose relative_to='left_shoulder'>0 -0.0855 -0.0255 -1.5708 -1.5708 0</pose>
+            <visual name="left_upper_arm_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_upper_arm.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_upper_arm_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_upper_arm.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.2</mass>
+                <inertia>
+                    <ixx>0.00022</ixx>
+                    <ixy>-4.98E-10</ixy>
+                    <ixz>-5.62E-07</ixz>
+                    <iyy>0.00021</iyy>
+                    <iyz>-1.80E-07</iyz>
+                    <izz>5.01E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_upper_arm_joint" type="fixed">
+            <parent>left_shoulder</parent>
+            <child>left_upper_arm</child>
+            <pose relative_to='left_shoulder'>0 -0.0855 -0.0255 -1.5708 -1.5708 0</pose>
+        </joint>
+<!-- LEFT ELBOW -->
+        <link name="left_elbow">
+            <pose relative_to='left_upper_arm'>0 0.0228 -0.1432 -1.5708 0 0</pose>
+            <visual name="left_elbow_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_elbow.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_elbow_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_elbow.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.176</mass>
+                <inertia>
+                    <ixx>9.91E-05</ixx>
+                    <ixy>-1.49E-06</ixy>
+                    <ixz>2.12E-06</ixz>
+                    <iyy>5.33E-05</iyy>
+                    <iyz>4.53E-06</iyz>
+                    <izz>8.43E-05</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_elbow_joint" type="fixed">
+            <parent>left_upper_arm</parent>
+            <child>left_elbow</child>
+            <pose relative_to='left_upper_arm'>0 0.0228 -0.1432 -1.5708 0 0</pose>
+        </joint>
+<!-- LEFT LOWER ARM -->
+        <link name="left_lower_arm">
+            <pose relative_to='left_elbow'>0 0.0846 -0.0232 1.5708 -0.050433 0</pose>
+            <visual name="left_lower_arm_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_lower_arm.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.0667 0.2431 0.4078 1</ambient>
+                    <diffuse>0.0667 0.2431 0.4078 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_lower_arm_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_lower_arm.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.882</mass>
+                <inertia>
+                    <ixx>0.00032</ixx>
+                    <ixy>-7.01E-07</ixy>
+                    <ixz>3.96E-07</ixz>
+                    <iyy>0.00032</iyy>
+                    <iyz>1.98E-06</iyz>
+                    <izz>0.00012</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_lower_arm_joint" type="fixed">
+            <parent>left_elbow</parent>
+            <child>left_lower_arm</child>
+            <pose relative_to='left_elbow'>0 0.0846 -0.0232 1.5708 -0.050433 0</pose>
+        </joint>
+<!-- LEFT THUMB -->
+        <link name="left_00">
+            <pose relative_to='left_lower_arm'>0.0286 0.001 -0.1877 -2.8828 0.29907 -2.4097</pose>
+            <visual name="left_00_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_00.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_00_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_00.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.005</mass>
+                <inertia>
+                    <ixx>3E-07</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>2E-07</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>2E-07</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_01">
+            <pose relative_to='left_00'>0.0015 -0.0223 0.0062 1.0472 -0.31649 -1.5708</pose>
+            <visual name="left_01_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_01.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_01_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_01.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>1E-07</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1E-07</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>8E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_02">
+            <pose relative_to='left_01'>0.01815 0.01722 0 -0.0802 0.5284 2.1259</pose>
+            <visual name="left_02_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_02.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_02_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_02.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>7E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_00_joint" type="fixed">
+            <parent>left_lower_arm</parent>
+            <child>left_00</child>
+            <pose relative_to='left_lower_arm'>0.0286 0.001 -0.1877 -2.8828 0.29907 -2.4097</pose>
+        </joint>
+        <joint name="left_01_joint" type="fixed">
+            <parent>left_00</parent>
+            <child>left_01</child>
+            <pose relative_to='left_00'>0.0015 -0.0223 0.0062 1.0472 -0.31649 -1.5708</pose>
+        </joint>
+        <joint name="left_02_joint" type="fixed">
+            <parent>left_01</parent>
+            <child>left_02</child>
+            <pose relative_to='left_01'>0.01815 0.01722 0 -0.0802 0.5284 2.1259</pose>
+        </joint>
+<!-- LEFT INDEX -->
+        <link name="left_10">
+            <pose relative_to='left_lower_arm'>0.0267 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+            <visual name="left_10_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_10.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_10_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_10.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>8E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>6E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_11">
+            <pose relative_to='left_10'>0 0.024 0 0 0 0</pose>
+            <visual name="left_11_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_11.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_11_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_11.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>5E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>6E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_12">
+            <pose relative_to='left_11'>0 0.0210 0 0 0 0.12237</pose>
+            <visual name="left_12_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_12.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_12_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_12.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>4E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>3E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>4E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_10_joint" type="fixed">
+            <parent>left_lower_arm</parent>
+            <child>left_10</child>
+            <pose relative_to='left_lower_arm'>0.0267 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+        </joint>
+        <joint name="left_11_joint" type="fixed">
+            <parent>left_10</parent>
+            <child>left_11</child>
+            <pose relative_to='left_10'>0 0.024 0 0 0 0</pose>
+        </joint>
+        <joint name="left_12_joint" type="fixed">
+            <parent>left_11</parent>
+            <child>left_12</child>
+            <pose relative_to='left_11'>0 0.0210 0 0 0 0.12237</pose>
+        </joint>
+<!-- LEFT MIDDLE -->
+        <link name="left_20">
+            <pose relative_to='left_lower_arm'>0.0092 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+            <visual name="left_20_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_20.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_20_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_20.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.003</mass>
+                <inertia>
+                    <ixx>1E-07</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1E-07</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>1E-07</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_21">
+            <pose relative_to='left_20'>-0.0004 0.0265 0 0 0.0504 0</pose>
+            <visual name="left_21_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_21.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_21_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_21.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>8E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_22">
+            <pose relative_to='left_21'>-0.0002 0.0229 -0.0002 0 -0.050433 0</pose>
+            <visual name="left_22_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_22.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_22_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_22.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>8E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_20_joint" type="fixed">
+            <parent>left_lower_arm</parent>
+            <child>left_20</child>
+            <pose relative_to='left_lower_arm'>0.0092 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+        </joint>
+        <joint name="left_21_joint" type="fixed">
+            <parent>left_20</parent>
+            <child>left_21</child>
+            <pose relative_to='left_20'>-0.0004 0.0265 0 0 0.0504 0</pose>
+        </joint>
+        <joint name="left_22_joint" type="fixed">
+            <parent>left_21</parent>
+            <child>left_22</child>
+            <pose relative_to='left_21'>-0.0002 0.0229 -0.0002 0 -0.050433 0</pose>
+        </joint>
+<!-- LEFT RING -->
+        <link name="left_30">
+            <pose relative_to='left_lower_arm'>-0.0082 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+            <visual name="left_30_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_30.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_30_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_30.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>8E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>6E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>7E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_31">
+            <pose relative_to='left_30'>-0.0002 0.0239 0 0 0 0</pose>
+            <visual name="left_31_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_31.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_31_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_31.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>5E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>6E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_32">
+            <pose relative_to='left_31'>-0.0002 0.0210 0 0 0 0</pose>
+            <visual name="left_32_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_32.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_32_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_32.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>4E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>3E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>4E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_30_joint" type="fixed">
+            <parent>left_lower_arm</parent>
+            <child>left_30</child>
+            <pose relative_to='left_lower_arm'>-0.0082 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+        </joint>
+        <joint name="left_31_joint" type="fixed">
+            <parent>left_30</parent>
+            <child>left_31</child>
+            <pose relative_to='left_30'>-0.0002 0.0239 0 0 0 0</pose>
+        </joint>
+        <joint name="left_32_joint" type="fixed">
+            <parent>left_31</parent>
+            <child>left_32</child>
+            <pose relative_to='left_31'>-0.0002 0.0210 0 0 0 0</pose>
+        </joint>
+<!-- LEFT PINKY -->
+        <link name="left_40">
+            <pose relative_to='left_lower_arm'>-0.0257 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+            <visual name="left_40_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_40.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_40_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_40.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>6E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>4E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>4E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_41">
+            <pose relative_to='left_40'>0.0008 0.0231 0 0 0 0</pose>
+            <visual name="left_41_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_41.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_41_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_41.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>3E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>3E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>3E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <link name="left_42">
+            <pose relative_to='left_41'>-0.00088 0.0183 0 0 0 0.0148</pose>
+            <visual name="left_42_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_42.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="left_42_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/left_42.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.002</mass>
+                <inertia>
+                    <ixx>1E-08</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>1E-08</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>1E-08</izz>
+                </inertia>
+            </inertial>
+        </link>
+        <joint name="left_40_joint" type="fixed">
+            <parent>left_lower_arm</parent>
+            <child>left_40</child>
+            <pose relative_to='left_lower_arm'>-0.0257 0.0010 -0.2477 -1.5708 0 -1.5708</pose>
+        </joint>
+        <joint name="left_41_joint" type="fixed">
+            <parent>left_40</parent>
+            <child>left_41</child>
+            <pose relative_to='left_40'>0.0008 0.0231 0 0 0 0</pose>
+        </joint>
+        <joint name="left_42_joint" type="fixed">
+            <parent>left_41</parent>
+            <child>left_42</child>
+            <pose relative_to='left_41'>-0.00088 0.0183 0 0 0 0.0148</pose>
+        </joint>
+    
+        <!-- :::::::::::::::::::SENSOR DEFINITIONS:::::::::::::::::::-->
+        <!-- LIDAR -->
+        <link name="lidar">
+            <pose relative_to='base_link'>0.2222 0 0.2129 0 0 0</pose>
+            <visual name="lidar_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/lidar.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="lidar_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/lidar.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>1.33</mass>
+                <inertia>
+                    <ixx>0.00061</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>-0.00015</ixz>
+                    <iyy>0.00097</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>0.00110</izz>
+                </inertia>
+            </inertial>
+            <sensor name="hls_lfcd_lds" type="gpu_lidar">
+                <always_on>true</always_on>
+                <visualize>true</visualize>
+                <pose>0.1335 0.0005 0.0156 0 0 0</pose>
+                <update_rate>10</update_rate>
+                <topic>scan</topic>
+                <!-- <gz_frame_id>lidar</gz_frame_id> -->
+                <lidar>
+                    <scan>
+                        <horizontal>
+                            <samples>180</samples>
+                            <min_angle>-1.57</min_angle>
+                            <max_angle>1.57</max_angle>
+                        </horizontal>
+                    </scan>
+                    <range>
+                        <min>0.2</min>
+                        <max>8</max>
+                        <resolution>0.015</resolution>
+                    </range>
+                    <noise>
+                        <type>gaussian</type>
+                        <mean>0.0</mean>
+                        <stddev>0.01</stddev>
+                    </noise>
+                </lidar>
+            </sensor>
+        </link>
+        <joint name="lidar_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>lidar</child>
+            <pose relative_to='base_link'>0.2222 0 0.2129 0 0 0</pose>
+        </joint>
+
+<!-- IMU --> 
+        <link name="imu_link">
+            <pose relative_to='base_link'>0 0 0.1 0 0 0</pose>
+            <sensor name="imu_sensor" type="imu">
+                <always_on>true</always_on>
+                <update_rate>200</update_rate>
+                <topic>imu</topic>
+                <imu>
+                    <angular_velocity>
+                        <x>
+                            <noise type="gaussian">
+                                <mean>0.0</mean>
+                                <stddev>2e-4</stddev>
+                            </noise>
+                        </x>
+                        <y>
+                            <noise type="gaussian">
+                                <mean>0.0</mean>
+                                <stddev>2e-4</stddev>
+                            </noise>
+                        </y>
+                        <z>
+                            <noise type="gaussian">
+                                <mean>0.0</mean>
+                                <stddev>2e-4</stddev>
+                            </noise>
+                        </z>
+                    </angular_velocity>
+                    <linear_acceleration>
+                        <x>
+                            <noise type="gaussian">
+                                <mean>0.0</mean>
+                                <stddev>1.7e-2</stddev>
+                            </noise>
+                        </x>
+                        <y>
+                            <noise type="gaussian">
+                                <mean>0.0</mean>
+                                <stddev>1.7e-2</stddev>
+                            </noise>
+                        </y>
+                        <z>
+                            <noise type="gaussian">
+                                <mean>0.0</mean>
+                                <stddev>1.7e-2</stddev>
+                            </noise>
+                        </z>
+                    </linear_acceleration>
+                </imu>
+            </sensor>
+        </link>
+        <joint name="imu_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>imu_link</child>
+            <pose relative_to='base_link'>0 0 0.1 0 0 0</pose>
+            <axis>
+                <xyz>0 0 1</xyz>
+            </axis>
+        </joint>
+<!-- CAMERA -->
+        <link name="camera">
+            <pose relative_to='body'>0.0739 0 0.5085 0 0 0</pose>
+            <visual name="camera_visual">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/camera.STL</uri>
+                    </mesh>
+                </geometry>
+                <material>
+                    <ambient>0.3137 0.6941 0.7843 1</ambient>
+                    <diffuse>0.3137 0.6941 0.7843 1</diffuse>
+                </material>
+            </visual>
+            <collision name="camera_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <mesh>
+                        <uri>model://moria/meshes/camera.STL</uri>
+                    </mesh>
+                </geometry>
+            </collision>
+            <inertial>
+                <pose>0 0 0 0 0 0</pose>
+                <mass>0.10791</mass>
+                <inertia>
+                    <ixx>0.00007</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>0.000008</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>0.00007</izz>
+                </inertia>
+            </inertial>
+            <sensor name="camera_rgb" type="camera">
+                <always_on>true</always_on>
+                <visualize>true</visualize>
+                <update_rate>30</update_rate>
+                <topic>camera/image_raw</topic>
+                
+                <camera name="intel_realsense_d435">
+                    <camera_info_topic>camera/camera_info</camera_info_topic>
+                    <horizontal_fov>1.5</horizontal_fov>
+                    <image>
+                        <width>640</width>
+                        <height>480</height>
+                        <format>R8G8B8</format>
+                    </image>
+                    <clip>
+                        <near>0.03</near>
+                        <far>12</far>
+                    </clip>
+                    <noise>
+                        <type>gaussian</type>
+                        <mean>0.0</mean>
+                        <stddev>0.007</stddev>
+                    </noise>
+                </camera>
+            </sensor>
+        </link>
+        <link name="camera_rgb_frame"/>
+        <link name="camera_point_frame"/>
+        <link name="camera_depth_frame"/>
+
+        <joint name="camera_joint" type="fixed">
+            <parent>body</parent>
+            <child>camera</child>
+            <pose relative_to='body'>0.0739 0 0.5085 0 0 0</pose>
+        </joint>
+        <joint name="camera_rgb_joint" type="fixed">
+            <parent>camera</parent>
+            <child>camera_rgb_frame</child>
+            <pose relative_to='camera'>0 0.02 0.015 0 0 0</pose>
+        </joint>
+        <joint name="camera_point_joint" type="fixed">
+            <parent>camera</parent>
+            <child>camera_point_frame</child>
+            <pose relative_to='camera'>0 0.02 0.015 1.57 3.14 0</pose>
+        </joint>
+        <joint name="camera_depth_joint" type="fixed">
+            <parent>camera</parent>
+            <child>camera_depth_frame</child>
+            <pose relative_to='camera'>0 -0.02 0.015 0 0 0</pose>
+        </joint>
+<!-- :::::::::::::::::::DRIVER DEFINITION:::::::::::::::::::-->
+<!-- DIFF DRIVE-->
+        <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+            <left_joint>left_wheel_joint</left_joint>
+            <right_joint>right_wheel_joint</right_joint>
+
+            <wheel_separation>0.388</wheel_separation>
+            <wheel_radius>0.03</wheel_radius>
+            
+            <max_linear_acceleration>8.4</max_linear_acceleration>
+
+            <topic>cmd_vel</topic>
+
+            <odom_topic>odom</odom_topic>
+            <frame_id>odom</frame_id>
+            <child_frame>base_link</child_frame>
+            <odom_publisher_frequency>30</odom_publisher_frequency>
+
+            <tf_topic>/tf</tf_topic>
+        </plugin>
+
+        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+            <topic>joint_states</topic>
+            <joint_name>front_radial_joint</joint_name>
+            <joint_name>front_wheel_joint</joint_name>
+            <joint_name>right_wheel_joint</joint_name>
+            <joint_name>left_wheel_joint</joint_name>
+        </plugin>
+    
+    </model>
 </sdf>
