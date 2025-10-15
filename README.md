@@ -1,190 +1,311 @@
-# 1. Genel Paketleme Özeti
+# Moria Project 🤖  
+*A ROS2-based multi-package framework for autonomous mapping, navigation, and simulation.*
 
-## 1.1 `moria_bringup`
-Bu paket robotun direkt rviz ortamında açılmasını sağlamak ve diğer kullanıcı paketlere koordinat transformlarını iletme amacı için yapılmıştır.
+---
 
-## 1.2 `moria_cartographer`
-Bu paket 2B ve 3B haritalama algoritmalarını barındırır. Paketin kullanımı aşağıda detaylı belirtilmiştir.
+## 📚 Table of Contents
 
-## 1.3 `moria_description`
-Bu paket robotun URDF tanımlamalarını içerir. Ana dosyalar `moria.urdf.xacro` ve `moria_fixed.urdf.xacro`. 
+### 🇬🇧 English
+1. [Overview](#1-overview)
+2. [Package Summary](#2-package-summary)
+3. [Installation](#3-installation)
+4. [Running the Project](#4-running-the-project)
+5. [Core Algorithms](#5-core-algorithms)
+6. [Known Issues & Future Plans](#6-known-issues--future-plans)
 
-- `moria.urdf.xacro`: Robotun kollarının hareketli tanımladığı dosyadır. Rviz için bu dosya kullanılmaktadır. 
-- `moria_fixed.urdf.xacro`: Robotun kollarının sabit tanımlandığı dosyadır. Gazebo simülasyon ortamı için hazırlanmıştır.
+### 🇹🇷 Türkçe
+1. [Genel Bakış](#1-genel-bakış)
+2. [Paket Özeti](#2-paket-özeti)
+3. [Kurulum](#3-kurulum)
+4. [Çalıştırma](#4-çalıştırma)
+5. [Temel Algoritmalar](#5-temel-algoritmalar)
+6. [Bilinen Sorunlar ve Gelecek Planları](#6-bilinen-sorunlar-ve-gelecek-planları)
 
-## 1.4 `moria_gazebo`
-Bu paket tanımlanan robotun Gazebo ortamında kullanılan sürüş kontrolleri, sensör tanımlamaları ve pluginlerinin tanımlandığı dosyaları, oluşturulan dünyaları ve gerekli parametre ve python dosyalarını içermektedir.
+---
+
+## 🇬🇧 English Version
+
+### 1. Overview
+
+The **Moria Robot Project** is a comprehensive ROS2 workspace that integrates simulation, mapping, and autonomous navigation capabilities for the **Moria mobile robot**.  
+It provides a full framework for developing, testing, and deploying robotic algorithms in both 2D and 3D environments using Gazebo and RViz.
+
+Moria is designed for **research-oriented robotics**, enabling SLAM, exploration, and environmental perception through LiDAR and camera data fusion.
+
+---
+
+### 2. Package Summary
+
+| Package | Description |
+|----------|--------------|
+| **moria_bringup** | Handles the initialization and coordinate transforms (TF) of the robot. Used for launching Moria directly in RViz. |
+| **moria_cartographer** | Contains algorithms for 2D/3D mapping (SLAM, VSLAM), wall-following, and frontier-based exploration. |
+| **moria_description** | Defines the robot’s URDF/Xacro models and visualization assets. |
+| **moria_gazebo** | Provides Gazebo integration: sensor models, control plugins, and predefined worlds. |
+
+---
+
+### 3. Installation
+
+#### 3.1 Prerequisites
+
+- **ROS2 Humble** (recommended)
+- **Gazebo**
+- **Python3**, **rclpy**, **cv2**, **NumPy**, **Open3D**, **PIL**, **yaml**, **tf2_ros**, **nav2**, **slam_toolbox**
+
+#### 3.2 Workspace Setup
+
+1.  **ROS2 Installation:** Ensure you have ROS2 (preferably Humble) installed on your system. Follow the official ROS2 installation instructions: [https://docs.ros.org/en/humble/Installation.html](https://docs.ros.org/en/humble/Installation.html)
+2.  **Colcon Build Tool:** Install Colcon, the command line tool for building ROS2 packages: `sudo apt install python3-colcon-common-extensions`
+3.  **Dependencies:** Install any missing dependencies using `rosdep`. Navigate to the root of your workspace and run: `rosdep install --from-paths src --ignore-src -r -y`
+
+4. **Installation**
+```bash
+mkdir -p moria_ws/src
+cd moria_ws/src
+git clone https://github.com/kemaltml/moria_ws.git
+colcon build
+source install/setup.bash
+````
+
+---
+
+### 4. Running the Project
+
+#### 4.1 Launch RViz
+
+```bash
+ros2 launch moria_bringup rviz2.launch.py
+```
+
+#### 4.2 Launch Gazebo Simulation
+
+```bash
+ros2 launch moria_gazebo empty_world.launch.py
+```
+
+**Available Worlds**
+
+* `btu.launch.py` → Scaled-down 1:10 map
+* `empty_world.launch.py` → Minimal empty world
+
+#### 4.3 Mapping Workflow
+
+1. Launch the robot in Gazebo
+2. Run SLAM or VSLAM:
+
+   ```bash
+   ros2 launch slam_toolbox online_async_launch.py use_sim_time:=True
+   # or
+   ros2 launch moria_cartographer moria_vslam.launch.py
+   ```
+3. Start wall tracking:
+
+   ```bash
+   ros2 run moria_cartographer wall_track_fz.py
+   ```
+4. Start frontier-based exploration after wall track algorith done:
+
+   ```bash
+   ros2 run moria_cartographer frontier_exploration.py
+   ```
+5. Save the final map:
+
+   ```bash
+   ros2 run nav2_map_server map_saver_cli -f my_map
+   ```
+
+---
+
+### 5. Core Algorithms
+
+#### 5.1 Frontier Exploration
+
+Frontier exploration identifies unexplored areas in a map and navigates to them autonomously.
+The algorithm uses adjacency analysis and the **Nav2 Hybrid A*** planner for efficient pathfinding to the next best frontier.
+
+#### 5.2 Trim Algorithm
+
+Removes LiDAR reflections from glass or mirrors that could distort mapping accuracy.
+
+* Converts RGB images to grayscale
+* Uses **Canny** and **Laplace** transforms to detect low-contrast regions
+* Filters LiDAR scan data and republishes under `/filtered_scan`
+
+#### 5.3 Wall Tracking
+
+A simple yet robust PD controller using LiDAR data to maintain a 1.41 m distance from nearby walls.
+
+* Detects wall proximity
+* Computes angular velocity based on distance error
+* Switches sides dynamically when no wall is detected
+
+---
+
+### 6. Known Issues & Future Plans
+
+**Current Limitations**
+
+* Two small blind spots during 3D mapping due to camera field of view
+* Reduced accuracy in glass-heavy environments without Trim
+
+**Planned Improvements**
+
+* Pick & Place manipulation
+* Gesture recognition via **Intel RealSense D435**
+* Dynamic obstacle avoidance with **DWA**
+* Fully vision-based mapping (no LiDAR)
+
+### 📬 Contact
+
+Kemal Temel - kemaltml@outlook.com  
+Onur Sevdi - onursevdi@gmail.com
+
+### 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🇹🇷 Türkçe Versiyon
+
+### 1. Genel Bakış
+
+**Moria Robot Projesi**, **Moria mobil robotu** için geliştirilmiş, ROS2 tabanlı kapsamlı bir simülasyon, haritalama ve otonom gezinme platformudur.
+Gazebo ve RViz üzerinde 2B ve 3B ortam simülasyonlarıyla robot algoritmalarının geliştirilmesi, test edilmesi ve uygulanmasını sağlar.
+
+Moria, **araştırma odaklı** bir robot platformu olarak LİDAR ve kamera verilerini birleştirerek SLAM, keşif ve çevre algılama işlemlerini destekler.
+
+---
+
+### 2. Paket Özeti
+
+| Paket                  | Açıklama                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| **moria_bringup**      | Robotun başlatılmasını ve koordinat dönüşümlerinin (TF) yayınlanmasını sağlar.              |
+| **moria_cartographer** | 2B/3B haritalama, SLAM, VSLAM, duvar takibi ve frontier exploration algoritmalarını içerir. |
+| **moria_description**  | Robotun URDF/Xacro tanımlarını ve görselleştirme dosyalarını içerir.                        |
+| **moria_gazebo**       | Gazebo ortamında kullanılan dünya, sensör, kontrol ve eklenti dosyalarını içerir.           |
+
+---
+
+### 3. Kurulum
+
+#### 3.1 Gerekli Bağımlılıklar
+
+* **ROS2 Humble**
+* **Gazebo**
+* **Python3**, **rclpy**, **cv2**, **NumPy**, **Open3D**, **PIL**, **yaml**, **tf2_ros**, **nav2**, **slam_toolbox**
+
+#### 3.2 Çalışma Alanı Kurulumu
+
+1. **ROS2 Kurulumu:** Sisteminizde ROS2 (tercihen Humble) kurulu olduğundan emin olun. Resmi ROS2 kurulumu için: [https://docs.ros.org/en/humble/Installation.html](https://docs.ros.org/en/humble/Installation.html)
+2. **Colcon Build Aracı:** ROS2 paketleri oluşturmak için kullanılan komut satırı aracı Colcon'u yükleyin: `sudo apt install python3-colcon-common-extensions`
+3. **Bağımlılıklar:** `rosdep` kullanarak eksik olan bağımlılıkları yükleyin. Çalışma ana dizinine gidin ve `rosdep install --from-paths src --ignore-src -r -y` komutunu çalıştırın.
+4. Kurulum
+```bash
+mkdir -p moria_ws/src
+cd moria_ws/src
+# Paketleri src klasörüne kopyalayın veya klonlayın
+colcon build
+source install/setup.bash
+```
+
+---
+
+### 4. Çalıştırma
+
+#### 4.1 RViz’i Başlatmak
+
+```bash
+ros2 launch moria_bringup rviz2.launch.py
+```
+
+#### 4.2 Gazebo Ortamını Açmak
+
+```bash
+ros2 launch moria_gazebo empty_world.launch.py
+```
+
+**Kullanılabilir Dünyalar**
+
+* `btu.launch.py` → 1:10 ölçekli harita
+* `empty_world.launch.py` → Boş simülasyon ortamı
+
+#### 4.3 Haritalama Süreci
+
+1. Robotu Gazebo ortamında başlatın
+2. SLAM veya VSLAM algoritmasını çalıştırın:
+
+   ```bash
+   ros2 launch slam_toolbox online_async_launch.py use_sim_time:=True
+   # veya
+   ros2 launch moria_cartographer moria_vslam.launch.py
+   ```
+3. Duvar takibi algoritmasını başlatın:
+
+   ```bash
+   ros2 run moria_cartographer wall_track.py
+   ```
+4. Frontier exploration algoritmasını Duvar Takibi algoritması bittikten sonra başlatın:
+
+   ```bash
+   ros2 run moria_cartographer frontier_exploration.py
+   ```
+5. Haritayı kaydedin:
+
+   ```bash
+   ros2 run nav2_map_server map_saver_cli -f my_map
+   ```
+
+---
+
+### 5. Temel Algoritmalar
+
+#### 5.1 Frontier Exploration
+
+Bu algoritma, harita üzerindeki keşfedilmemiş bölgeleri tespit eder ve robotu bu bölgelere otomatik olarak yönlendirir.
+**Nav2 Hybrid A*** planlayıcısını kullanarak en verimli rotayı hesaplar.
+
+#### 5.2 Trim Algoritması
+
+Cam ve ayna gibi yüzeylerden kaynaklanan LİDAR yansımalarını filtreler.
+
+* Görüntüyü gri tonlamaya dönüştürür
+* **Canny** ve **Laplace** filtreleriyle düşük kontrastlı bölgeleri tespit eder
+* LİDAR verilerini filtreleyerek `/filtered_scan` ROS konusu üzerinden yayınlar
+
+#### 5.3 Duvar Takibi
+
+Robotun duvarlardan 1.41 m uzaklıkta kalmasını sağlayan basit bir PD kontrol algoritmasıdır.
+
+* Duvar tespiti
+* Hata bazlı açısal hız kontrolü
+* Engel kaybolduğunda yön değiştirme
+
+---
+
+### 6. Bilinen Sorunlar ve Gelecek Planları
+
+**Mevcut Kısıtlamalar**
+
+* Kamera görüş açısı nedeniyle 3B haritalamada iki kör nokta bulunmaktadır
+* Trim kullanılmadığında cam yüzeylerde doğruluk düşmektedir
+
+**Planlanan Geliştirmeler**
+
+* Pick & Place uygulaması
+* Intel RealSense D435 ile jest tanıma
+* **Dynamic Window Approach (DWA)** ile dinamik engellerden kaçınma
+* Yalnızca kamera tabanlı haritalama (LİDAR’sız sistem)
+
+### 📬 İletişim
+
+Kemal Temel - kemaltml@outlook.com  
+Onur Sevdi - onursevdi@gmail.com
+
+### 📝 Lisans
+
+Bu proje MIT Lisansı altında lisanslanmıştır - ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
 
 
-
-# 2. Kurulum
-1. ROS2 Humle kurulacak
-2. Aşağıda belirtilen kütüphaneler kurulacak
-3. `workspace` klasörü ve içerisinde `src` klasörü oluşturulacak 
-4. `moria_bringup`, `moria_cartographer`, `moria_description` ve `moria_gazebo` klasörleri `workspace/src/` içine atılacak
-5. workspace klasörü içerisindeyken paketler kurulacak
-6. source işlemi yapılacak
-
-## 2.1 Rviz Açmak için
-`ros2 launch moria_bringup rviz2.launch.py`
-
-## 2.2 Modeli Gazeboda Açmak İçin
-`ros2 launch moria_gazebo <script.py>
-
-**Kullanılabilecek Scriptler**
-1. `btu_big.launch.py`: G Blok Kat 3 için yapılmış 1:1 ölçekli haritada robotu açar.
-2. `btu.launch.py`: G Blok Kat 3 için yapılmış 1:10 ölçekli haritada robotu açar.
-3. `empty_world.launch.py`: Boş bir dünyada robotu açar.
-
-## 2.3 Haritalama İçin
-1. Robot dünyada açılacak
-2. Haritalama algoritması çalıştırılacak
-   1. slam_toolbox asynchron
-   2. vslam
-3. Duvar takibi algoritması başlatılacak
-4. Duvar takibi bittikten sonra keşif algoritması başlatılacak
-5. Harita Nav2 kütüphanesi kullanılarak kaydedilecek.
-
-
-
-# 3. Paket Açıklamaları
-## 3.1 `moria_bringup`
-`robot_state_publisher` kütüphanesi kullanılarak robotun koordinat transformlarını yayınlar.
-
-## 3.2 `moria_cartographer`
-2B ve 3B haritalama yapmak için hazırlanmıştır.
-
-Gerekli ROS Kütüphaneleri (Versiyonlar "dependencies" dosyasının içerisinde bulunmaktadır.):
-
-   - Twist Mux
-   - Slam_toolbox
-   - Navigation2
-   - RTabMap
-   - Numpy
-   - Scikit-learn
-   - Open3D
-   - PIL
-   - yaml
-   - gazebo-ros
-   - tf2_ros
-
-**SLAM işlemi için yapılması gerekenler:**
-
-   - Moria gazebo ortamına spawnlanmalıdır. `ros2 launch moria_gazebo btu.launch.py`
-   - Slam_toolbox çalıştırılmalıdır. `ros2 launch slam_toolbox online_async_launch.py use_sim_time:=True`
-   - Duvar takibi algoritması çalıştırılmalıdır. `ros2 run moria_cartographer wall_track.py`
-   - Duvar takibi tamamlandıktan sonra eksik kalan yerler frontier exploration algoritması ile tamamlanmalıdır. `ros2 run moria_cartographer frontier_exploration.py`
-   - 2D Harita nav2 kullanılarak kaydedilmelidir. `ros2 run nav2_map_server map_saver_cli -f my_map`
-
-**VSLAM işlemi için yapılması gerekenler:**
-
-   - Moria gazebo ortamına spawnlanmalıdır.
-   - Moria VSLAM çalıştırılmalıdır `ros2 launch moria_cartographer moria_vslam.launch.py`
-   - Duvar takibi algoritması çalıştırılmalıdır.
-   - Frontier exploration algoritması çalıştırılmalıdır.
-   - Haritalama işlemi tamamlandığında process terminalden kapatılarak 3D harita kaydedilmelidir <CTRL + C>
-
-**VSLAM - SLAM işlemi için yapılması gerekenler:**
-
-   - Moria gazebo ortamına spawnlanmalıdır.
-   - Slam_toolbox çalıştırılmalıdır.
-   - Moria VSLAM çalıştırılmalıdır.
-   - Duvar takibi algoritması çalıştırılmalıdır.
-   - Frontier exploration algoritması çalıştırılmalıdır.
-   - 2D Harita nav2 kullanılarak kaydedilmelidir.
-   - Haritalama işlemi tamamlandığında process terminalden kapatılarak 3D harita kaydedilmelidir. 
-
-Yapılan bu haritalama işlemleri sırasında sürecin takibi RViz üzerinden yapılabilmektedir.
-
-Slam_toolbox kütüphanesi "/map" konusundan harita yayınlamaktadır.
-RTabMap kütüphanesine ait 3D map "/map_graph" konusundan yayınlanmaktadır, 2D harita ise "/map2" konusundan yayınlanmaktadır.
-
-### 3.2.1 Frontier Exploration
-Frontier_Exploration algoritması bir çeşit haritalama stratejisidir ve Moria'nın daha etkili haritalama yapması için kullanılmaktadır.
-
-
-**Çalışma Prensibi:**
-
-   - Haritalama işlemi başladığı anda oluşan ilk harita "kanıt haritası" olarak alınmaktadır.
-   - Kanıt haritası üzerinde keşfedilmemiş pikseller komşuluk ilişkilerine bakılarak bir ağırlıklı toplam ile puanlanır.
-   - Keşfedilmeye en uygun piksel "best_frontier" olarak işaretlenir.
-   - İşaretlenen piksele engellerden kaçınarak ilerleyebilmek için NAV2 kütüphanesi kullanılarak rota planlama işlemi yapılır.
-   - Moria istenilen piksele ulaştığında bu işlem tekrarlanır ve bu sayede haritalama yapılır.
-
-NAV2 Kütüphanesi vanilla olarak "Djikstra" rota planlama algoritmasını kullanmaktadır. Bu algoritma kesinlikle en kısa yolu vermektedir ancak çok yavaş bir algoritmadır.
-Bu sebeple "Moria" yine NAV2 Kütüphanesinin içerisinde bulunan "Hybrid A*" rota planlama algoritmasını kullanmaktadır.
-
-### 3.2.2 Trim 
-Trim algoritması lidar tarafından algılanması mümkün olmayan ve hayali duvar oluşumu gibi bir çok hataya sebep olabilecek cam, ayna vb. yüzeylerin kamera ile tespit edilmesini sağlamaktadır.
-
-**Gerekli Kütüphaneler:**
-
-   - CV2
-   - Numpy
-   - CV_Bridge
-
-**Çalışma Prensibi:**
-	
-   - *Camera_callback* fonksiyonu ile kameradan (/camera_rgb/image_raw) RGB görüntü alınmaktadır.
-   - *Detect_glass_regions* fonksiyonu ile görüntü grayscale formata çevirilmekte ve Canny algoritması kullanılarak yüksek kontrastlı kenar tespiti yapılmaktadır. Düşük kontrastlı bölgeler Laplace dönüşümü ile analiz edilir ve filtrelenir. Son 	  olarak tespit edilen cam (reflector) yüzeylere ait x,y,w,h bilgileri döndürülür.
-   - *map_lidar_to_camera* fonksiyonu ile lidar noktalarının kamera görüntüsündeki konumu hesaplanır.
-   - Son olarak ise lidar verileri güncellenerek /filtered_scan ROS Topic'i altında yayınlanır.
-
-Haritalanması gereken bölge cam, ayna vb. objeler bulundurmuyorsa veya LİDAR sensörünün ulaşamayacağı yükseklikte ise bu scripti kullanmaya gerek yoktur. Cam, ayna vb. objeler bulunmayan bir ortamda bu scripti kullanmak haritalama performansını kötü etkileyebilir.
-
-### 3.2.3 Wall Tracking
-Duvar takibi algoritması sadece lidar sensör verileri kullanılarak gerçek zamanlı bir control algoritmasıdır. Olabilecek en basit şekilde kullanılan PD kontrol ile lidardan her veri için hesaplamalar yapıp robotu duvara 1.41m uzaklıkta tutmayı sağlamaktadır. 
-
-**Gerekli Kütüphaneler**
-   - rclpy
-   - math
-   - numpy
-   - sensor_msgs
-   - nav_msgs
-   - tf2_ros
-   - geometry_msgs
-   - /map topic
-
-**Çalışma Prensibi**
-    - Yayınlanan ros topic arasında "/map" yayınlanmasını bekler.
-    - Robotun konumu ve yönü hesaplanır. Bu işlem sadece kullanıcıyı bildirmek amacıyla yapılır. Hareket algoritmasında yeri yoktur.
-    - Yakında duvar olup olmadığı kontrol edilir.
-      - Eğer duvar varsa duvarı sağına alır.
-      - Eğer duvar yoksa 0.7m mesafede duvar görene kadar ileri hareket gerçekleştirilir.
-    - Duvar bulunduktan sonra 180 derece tarama yapan lidarın 45. indeksindeki veriye göre hata PD kontrolcüsüne gönderilip robotun açısal hızı belirlenir.
-    - Sağa ve sola dönüşleri sadece bu işlemleri kullanarak robot duvarları takip eder.
-
-
-## `moria_description`
-Robotun tasarlanmış parçalarını ve tanımlamalarını içerir. Tanımlamalar iki farklı durum için iki farklı ana dosya üzerinden yapılmıştır. Xacro formatı kullanılmıştır. 
-
-## `moria_gazebo`
-Robotun gazebo ortamında oluşturulması sağlaması için yapılmıştır. 
-- `config/`: gerekli yaml parametre dosyalarını barındırır.
-- `launch/`: Robotu istenilen simülasyon ortamında açmak için kullanılır. Bu haritalama paketi için gereklidir.
-  - `btu_big.launch.py`: Hazırlanmış 1:1 ölçekli haritada robotu açar.
-  - `btu.launch.py`: Hazırlanmış 1:10 ölçekli haritada robotu açar.
-  - `empty_world.launch.py`: Boş bir dünyada robotu açmak için kullanılır.
-  - `spawn_moria.launch.py`: Moria tasarım dosyalarını belirterek gazebo ortamına getirilmesini sağlar.
-  - `state_publisher.launch.py`: `models/moria/model.urdf` dosyasını okuyup gerekli pluginleri ve sensörlerin çalışma prensibini gazeboya iletmek için kullanılır.
-- `models/`: 1:1 ölçekli harita ve moria modellerini tanımlamalarıyla birlikte barındırır.
-- `rviz/`: Simülasyonun yanında rviz uygulaması için parametreleri barındırır.
-- `worlds/`:  Kullanılacak haritaların ana tanımlamalarını içerir. İçerisindeki dosyalar gerekli dosyaları bulup çağırmaktadır.
-
-
-Eksikler:
-
-	- 3D Haritalama sırasında kameranın görüş açısı ve konumu sebebiyle 2 adet kör nokta bulunmaktadır. Bu kör noktalar 3D harita 	  üzerinde boş kalmış duvar parçalarıdır.
-
-Çözüm Önerisi:
-
-	- Kör noktada bulunan duvarların haritalanması işlemi için, duvar takibi algoritmasını bir defada sol tarafı takip edecek 	  şekilde çalıştırmak yeterli olacaktır.
-
-
-Gelecekte Yapılması İstenilen/Planlanan İşlemler:
-
-	- Haritası çıkartılmış bir mekanda Moria'yı hareket ettirmek.
-	- Moria'ya Pick & Place uygulaması yaptırmak.
-	- Intel Realsense D435 kamerayı kullanarak "Gesture Prediction" yapmak.
-	- Dynamic Window Approach vb. bir hareket planlama algoritması ile haritası çıkartılmış bir ortamda dinamik engellerden 	  kaçınma.
-	- LİDAR sensörünü tamamen robottan çıkartmak ve tüm haritalama vb. işlemleri yalnızca Intel Realsense D435 kamera ile 	  	  gerçekleştirmek.
